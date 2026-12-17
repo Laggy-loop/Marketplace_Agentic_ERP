@@ -1,0 +1,14 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>Mall Market ERP</title>
+<style>body{font-family:system-ui;margin:0;background:#f7f4ee;color:#17202a}header{background:#17365d;color:#fff;padding:28px}main{max-width:1100px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px #0001}button{background:#f2b705;border:0;padding:10px 16px;border-radius:10px;cursor:pointer}.muted{color:#667}</style>
+<header><h1>Mall Market ERP</h1><p>پاساژ، مغازه‌ها، یک سبد، یک ارسال</p></header>
+<main><h2>مغازه‌های پاساژ</h2><div class="grid" id="shops"></div><h2>سبد چندغرفه‌ای</h2><div class="card"><ul id="cart"></ul><p id="total"></p><button onclick="checkout()">پرداخت از درگاه پاساژ</button><p class="muted" id="msg"></p></div></main>
+<script>
+const shops=[{name:'بوتیک آفتاب',cat:'پوشاک',items:[['مانتو',1800000],['شال',450000]]},{name:'آرایشی ماه',cat:'لوازم آرایشی',items:[['رژ لب',320000],['کرم مرطوب‌کننده',540000]]},{name:'لپ‌تاپ‌پلاس',cat:'دیجیتال',items:[['ماوس',690000]]}];
+let cart=[];
+function render(){document.getElementById('shops').innerHTML=shops.map((s,i)=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.cat}</p>${s.items.map((it,j)=>`<p>${it[0]} — ${it[1].toLocaleString('fa-IR')} تومان <button onclick="add(${i},${j})">افزودن</button></p>`).join('')}</div>`).join('');
+document.getElementById('cart').innerHTML=cart.map(c=>`<li>${c[0]} از ${c[2]} — ${c[1].toLocaleString('fa-IR')}</li>`).join('')||'<li>سبد خالی است</li>';
+const total=cart.reduce((a,c)=>a+c[1],0);document.getElementById('total').textContent=total?`جمع: ${total.toLocaleString('fa-IR')} تومان | کارمزد خدمات پاساژ: ${Math.round(total*.03).toLocaleString('fa-IR')} تومان`:'';}
+function add(i,j){cart.push([...shops[i].items[j],shops[i].name]);render()}
+function checkout(){document.getElementById('msg').textContent=cart.length?'پرداخت تأیید شد؛ موجودی رزرو شد و واحد ارسال پاساژ همه اقلام را یکجا می‌فرستد. تسویه مغازه‌ها صبح فردا.':'سبد خالی است.'}
+render();
+</script></html>
