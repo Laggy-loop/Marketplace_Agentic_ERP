@@ -16,3 +16,7 @@ class Shop(models.Model):
     monthly_fee = fields.Float(help="Low fixed monthly fee on top of rent")
     page_title = fields.Char()
     page_banner = fields.Binary()
+
+class ResUsers(models.Model):
+    _inherit = "res.users"
+    shop_ids = fields.Many2many("mall.market.shop", string="Shops")

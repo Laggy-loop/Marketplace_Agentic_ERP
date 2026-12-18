@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="product_lipstick" model="mall.market.product"><field name="name">Lipstick</field><field name="code">COS-001</field><field name="category">cosmetics</field></record>
+  <record id="product_scarf" model="mall.market.product"><field name="name">Scarf</field><field name="code">CLO-001</field><field name="category">clothing</field></record>
+  <record id="product_mouse" model="mall.market.product"><field name="name">Wireless Mouse</field><field name="code">ELE-001</field><field name="category">electronics</field></record>
+  <record id="offer_lipstick" model="mall.market.shop.offer"><field name="shop_id" ref="mall_market_core.shop_cosmetics"/><field name="product_id" ref="product_lipstick"/><field name="price">320000</field><field name="stock">12</field></record>
+  <record id="offer_scarf" model="mall.market.shop.offer"><field name="shop_id" ref="mall_market_core.shop_clothing"/><field name="product_id" ref="product_scarf"/><field name="price">450000</field><field name="stock">8</field></record>
+  <record id="offer_mouse" model="mall.market.shop.offer"><field name="shop_id" ref="mall_market_core.shop_laptop"/><field name="product_id" ref="product_mouse"/><field name="price">690000</field><field name="stock">5</field></record>
+</odoo>

@@ -1,11 +1,13 @@
 # Mall Market ERP — Marketplace Agentic ERP
 
-Alpha 0.2 (private). A mall marketplace ERP on Odoo Community: shops get a storefront page inside the mall site, customers buy across shops in one basket, the mall dispatch unit consolidates and ships once, payment goes through the mall gateway, and shops are settled the next morning minus a service fee.
+Alpha 0.3 (private). A mall marketplace ERP on Odoo Community: shops get a storefront page inside the mall site, customers buy across shops in one basket, the mall dispatch unit consolidates and ships once, payment goes through the mall gateway, and shops are settled the next morning minus a service fee.
 
 ## Alpha scope
 - Order, inventory, settlement only.
 - Separate small frontend demo in `frontend/` for visual testing.
-- Odoo addons skeleton in `addons/` (core, catalog, order, fulfillment, payment).
+- Odoo addons in `addons/`: core, catalog, order, fulfillment, payment, inventory, crm.
+- Alpha 0.3 transferred the remaining reusable ERP parts so a later coding agent does not rewrite them: Odoo list/form views and actions for every model, security groups and access rules for operator/shop/customer/support/lead, record rules (shop sees own shop, support sees assigned cases), fictional sample mall/shops/products/offers, deeper inventory (locations, quants, daily stock confirmation, reservation at payment, picking and consolidation), CRM/SLA/exception handling with replacement-shop suggestion, public catalog controllers (shop page + search by name/code), and adapted tests.
+- Still not transferred: legacy brand/domain/taxonomy/master data, migrations, snapshots, production reports, real data, SMS/payment-gateway configuration, dynamic pricing, and full accounting/invoicing (out of alpha scope). Clean install on Odoo 20 Community is not yet proven in a real Odoo environment; syntax, XML and pure-logic tests are verified.
 - No real shop, customer, or supplier data. No legacy brand or domain data.
 
 ## Product rules locked in PRD

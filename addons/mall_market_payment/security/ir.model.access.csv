@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_settlement_operator,settlement operator,model_mall_market_settlement,mall_market_core.group_operator,1,1,1,1
+access_settlement_lead,settlement lead,model_mall_market_settlement,mall_market_core.group_lead,1,1,1,1
+access_settlement_shop,settlement shop,model_mall_market_settlement,mall_market_core.group_shop,1,1,1,0
+access_settlement_support,settlement support,model_mall_market_settlement,mall_market_core.group_support,1,1,0,0

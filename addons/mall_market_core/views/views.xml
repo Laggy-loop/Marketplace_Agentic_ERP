@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_mall_list" model="ir.ui.view"><field name="name">mall.market.mall.list</field><field name="model">mall.market.mall</field><field name="arch" type="xml"><list><field name="name"/></list></field></record>
+<record id="view_mall_form" model="ir.ui.view"><field name="name">mall.market.mall.form</field><field name="model">mall.market.mall</field><field name="arch" type="xml"><form><sheet><group><field name="name"/></group></sheet></form></field></record>
+<record id="action_mall" model="ir.actions.act_window"><field name="name">Mall</field><field name="res_model">mall.market.mall</field><field name="view_mode">list,form</field></record>
+<record id="view_shop_list" model="ir.ui.view"><field name="name">mall.market.shop.list</field><field name="model">mall.market.shop</field><field name="arch" type="xml"><list><field name="name"/><field name="mall_id"/><field name="category"/><field name="active"/><field name="monthly_fee"/></list></field></record>
+<record id="view_shop_form" model="ir.ui.view"><field name="name">mall.market.shop.form</field><field name="model">mall.market.shop</field><field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="mall_id"/><field name="category"/><field name="active"/><field name="monthly_fee"/></group></sheet></form></field></record>
+<record id="action_shop" model="ir.actions.act_window"><field name="name">Shop</field><field name="res_model">mall.market.shop</field><field name="view_mode">list,form</field></record>
+</odoo>

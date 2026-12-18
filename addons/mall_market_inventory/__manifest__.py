@@ -1,0 +1,1 @@
+{'name': 'Mall Market Inventory', 'version': '20.0.0.3.0', 'depends': ['mall_market_catalog', 'mall_market_order'], 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/ir.model.access.csv', 'views/views.xml']}

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mall_operator,mall operator,model_mall_market_mall,mall_market_core.group_operator,1,1,1,1
+access_mall_lead,mall lead,model_mall_market_mall,mall_market_core.group_lead,1,1,1,1
+access_mall_shop,mall shop,model_mall_market_mall,mall_market_core.group_shop,1,1,1,0
+access_mall_support,mall support,model_mall_market_mall,mall_market_core.group_support,1,1,0,0
+access_shop_operator,shop operator,model_mall_market_shop,mall_market_core.group_operator,1,1,1,1
+access_shop_lead,shop lead,model_mall_market_shop,mall_market_core.group_lead,1,1,1,1
+access_shop_shop,shop shop,model_mall_market_shop,mall_market_core.group_shop,1,1,1,0
+access_shop_support,shop support,model_mall_market_shop,mall_market_core.group_support,1,1,0,0

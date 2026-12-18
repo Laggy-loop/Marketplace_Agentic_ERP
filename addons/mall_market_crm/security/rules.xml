@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_support_assigned" model="ir.rule">
+    <field name="name">Support sees assigned cases only</field>
+    <field name="model_id" ref="model_mall_market_support_case"/>
+    <field name="groups" eval="[(4, ref('mall_market_core.group_support'))]"/>
+    <field name="domain_force">[('assignee_id','=',user.id)]</field>
+  </record>
+</odoo>

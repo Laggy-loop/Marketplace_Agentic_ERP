@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="mall_demo" model="mall.market.mall"><field name="name">Demo Mall</field></record>
+  <record id="shop_cosmetics" model="mall.market.shop"><field name="name">Moon Cosmetics</field><field name="mall_id" ref="mall_demo"/><field name="category">cosmetics</field><field name="monthly_fee">500000</field></record>
+  <record id="shop_clothing" model="mall.market.shop"><field name="name">Sun Boutique</field><field name="mall_id" ref="mall_demo"/><field name="category">clothing</field><field name="monthly_fee">500000</field></record>
+  <record id="shop_laptop" model="mall.market.shop"><field name="name">Laptop Plus</field><field name="mall_id" ref="mall_demo"/><field name="category">electronics</field><field name="monthly_fee">700000</field></record>
+</odoo>

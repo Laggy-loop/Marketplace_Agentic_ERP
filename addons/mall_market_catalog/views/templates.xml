@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="shop_page" name="Mall Market Shop Page">
+    <t t-call="website.layout">
+      <div class="container">
+        <h1 t-esc="shop.name"/>
+        <div t-foreach="offers" t-as="offer">
+          <span t-esc="offer.product_id.name"/> — <span t-esc="offer.price"/>
+        </div>
+      </div>
+    </t>
+  </template>
+</odoo>

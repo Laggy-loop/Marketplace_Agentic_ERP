@@ -1,1 +1,1 @@
-{'name': 'Mall Market Catalog', 'version': '20.0.0.2.0', 'depends': ['mall_market_core'], 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.2'}
+{'name': 'Mall Market Catalog', 'version': '20.0.0.3.0', 'depends': ['mall_market_core', 'website'], 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['data/sample_data.xml', 'views/templates.xml', 'security/ir.model.access.csv', 'views/views.xml']}
