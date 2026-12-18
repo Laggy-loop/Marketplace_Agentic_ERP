@@ -1,6 +1,6 @@
 # Mall Market ERP — Marketplace Agentic ERP
 
-Alpha 0.1 (private). A mall marketplace ERP on Odoo Community: shops get a storefront page inside the mall site, customers buy across shops in one basket, the mall dispatch unit consolidates and ships once, payment goes through the mall gateway, and shops are settled the next morning minus a service fee.
+Alpha 0.2 (private). A mall marketplace ERP on Odoo Community: shops get a storefront page inside the mall site, customers buy across shops in one basket, the mall dispatch unit consolidates and ships once, payment goes through the mall gateway, and shops are settled the next morning minus a service fee.
 
 ## Alpha scope
 - Order, inventory, settlement only.

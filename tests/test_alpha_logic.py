@@ -1,9 +1,12 @@
-def settlement(total, fee_rate=0.03):
-    fee=round(total*fee_rate); return total-fee, fee
-def test_settlement():
-    assert settlement(1000000)==(970000,30000)
-def test_multi_shop_basket():
-    cart=[("مانتو",1800000,"بوتیک"),("رژ",320000,"آرایشی")]
-    assert len({c[2] for c in cart})==2
+import importlib.util, os
+def load(mod,path):
+    spec=importlib.util.spec_from_file_location(mod,path); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+base=os.path.join(os.path.dirname(__file__),'..','addons')
+order=load('order_logic',os.path.join(base,'mall_market_order','logic.py'))
+def test_allocation_across_shops():
+    offers=[{"id":1,"price":100,"stock":1,"prep_hours":2,"visible":True},{"id":2,"price":120,"stock":5,"prep_hours":1,"visible":True}]
+    assert [(o["id"],q) for o,q in order.allocate_line(3,offers)]==[(1,1),(2,2)]
+def test_approval_guardrail():
+    assert order.requires_human_approval(1000,0) is True
 if __name__=="__main__":
-    test_settlement(); test_multi_shop_basket(); print("alpha logic ok")
+    test_allocation_across_shops(); test_approval_guardrail(); print("alpha logic ok")
