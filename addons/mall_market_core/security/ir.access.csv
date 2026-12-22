@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_mall_operator,mall operator,mall.market.mall,mall_market_core.group_operator,crud,
+access_mall_lead,mall lead,mall.market.mall,mall_market_core.group_lead,crud,
+access_mall_shop,mall shop,mall.market.mall,mall_market_core.group_shop,cru,
+access_mall_support,mall support,mall.market.mall,mall_market_core.group_support,ru,
+access_shop_operator,shop operator,mall.market.shop,mall_market_core.group_operator,crud,
+access_shop_lead,shop lead,mall.market.shop,mall_market_core.group_lead,crud,
+access_shop_support,shop support,mall.market.shop,mall_market_core.group_support,ru,

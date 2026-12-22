@@ -29,7 +29,7 @@ if http:
             return request.render("mall_market_catalog.shop_page",
                                   {"shop": shop, "offers": offers})
 
-        @http.route("/mall-market/search", type="json", auth="public")
+        @http.route("/mall-market/search", type="jsonrpc", auth="public")
         def search(self, query="", **kw):
             offers = request.env["mall.market.shop.offer"].sudo().search(
                 [("visible","=",True),("stock",">",0)])

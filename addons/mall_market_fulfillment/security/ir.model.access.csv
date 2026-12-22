@@ -1,9 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_handover_operator,handover operator,model_mall_market_handover,mall_market_core.group_operator,1,1,1,1
-access_handover_lead,handover lead,model_mall_market_handover,mall_market_core.group_lead,1,1,1,1
-access_handover_shop,handover shop,model_mall_market_handover,mall_market_core.group_shop,1,1,1,0
-access_handover_support,handover support,model_mall_market_handover,mall_market_core.group_support,1,1,0,0
-access_shipment_operator,shipment operator,model_mall_market_shipment,mall_market_core.group_operator,1,1,1,1
-access_shipment_lead,shipment lead,model_mall_market_shipment,mall_market_core.group_lead,1,1,1,1
-access_shipment_shop,shipment shop,model_mall_market_shipment,mall_market_core.group_shop,1,1,1,0
-access_shipment_support,shipment support,model_mall_market_shipment,mall_market_core.group_support,1,1,0,0

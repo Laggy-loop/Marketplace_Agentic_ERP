@@ -1,9 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_support_case_operator,support_case operator,model_mall_market_support_case,mall_market_core.group_operator,1,1,1,1
-access_support_case_lead,support_case lead,model_mall_market_support_case,mall_market_core.group_lead,1,1,1,1
-access_support_case_shop,support_case shop,model_mall_market_support_case,mall_market_core.group_shop,1,1,1,0
-access_support_case_support,support_case support,model_mall_market_support_case,mall_market_core.group_support,1,1,0,0
-access_onboarding_operator,onboarding operator,model_mall_market_shop_onboarding,mall_market_core.group_operator,1,1,1,1
-access_onboarding_lead,onboarding lead,model_mall_market_shop_onboarding,mall_market_core.group_lead,1,1,1,1
-access_onboarding_shop,onboarding shop,model_mall_market_shop_onboarding,mall_market_core.group_shop,1,1,1,0
-access_onboarding_support,onboarding support,model_mall_market_shop_onboarding,mall_market_core.group_support,1,1,0,0

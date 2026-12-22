@@ -1,1 +1,1 @@
-{'name': 'Mall Market Core', 'version': '20.0.0.3.0', 'depends': ['base'], 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/groups.xml', 'data/sample_data.xml', 'security/ir.model.access.csv', 'views/views.xml']}
+{'name': 'Mall Market Core', 'version': '20.0.0.3.0', 'depends': ['base'], 'author': 'Mall Market', 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/groups.xml', 'data/sample_data.xml', 'security/ir.access.csv', 'views/views.xml']}
