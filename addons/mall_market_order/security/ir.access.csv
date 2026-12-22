@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_order_operator,order operator,mall.market.order,mall_market_core.group_operator,crud,
+access_order_lead,order lead,mall.market.order,mall_market_core.group_lead,crud,
+access_order_shop,order shop,mall.market.order,mall_market_core.group_shop,cru,
+access_order_support,order support,mall.market.order,mall_market_core.group_support,ru,
+access_order_line_operator,order_line operator,mall.market.order.line,mall_market_core.group_operator,crud,
+access_order_line_lead,order_line lead,mall.market.order.line,mall_market_core.group_lead,crud,
+access_order_line_shop,order_line shop,mall.market.order.line,mall_market_core.group_shop,cru,
+access_order_line_support,order_line support,mall.market.order.line,mall_market_core.group_support,ru,
+access_allocation_operator,allocation operator,mall.market.allocation,mall_market_core.group_operator,crud,
+access_allocation_lead,allocation lead,mall.market.allocation,mall_market_core.group_lead,crud,
+access_allocation_shop,allocation shop,mall.market.allocation,mall_market_core.group_shop,cru,
+access_allocation_support,allocation support,mall.market.allocation,mall_market_core.group_support,ru,

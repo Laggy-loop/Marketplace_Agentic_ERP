@@ -3,9 +3,9 @@
   <template id="shop_page" name="Mall Market Shop Page">
     <t t-call="website.layout">
       <div class="container">
-        <h1 t-esc="shop.name"/>
+        <h1 t-out="shop.name"/>
         <div t-foreach="offers" t-as="offer">
-          <span t-esc="offer.product_id.name"/> — <span t-esc="offer.price"/>
+          <span t-out="offer.product_id.name"/> — <span t-out="offer.price"/>
         </div>
       </div>
     </t>

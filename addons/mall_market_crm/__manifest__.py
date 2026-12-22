@@ -1,1 +1,1 @@
-{'name': 'Mall Market Crm', 'version': '20.0.0.3.0', 'depends': ['mall_market_core', 'mall_market_order'], 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/rules.xml', 'security/ir.model.access.csv', 'views/views.xml']}
+{'name': 'Mall Market Crm', 'version': '20.0.0.3.0', 'depends': ['mall_market_core', 'mall_market_order'], 'author': 'Mall Market', 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/rules.xml', 'security/ir.access.csv', 'views/views.xml']}

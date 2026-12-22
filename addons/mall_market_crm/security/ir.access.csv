@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_support_case_operator,support_case operator,mall.market.support.case,mall_market_core.group_operator,crud,
+access_support_case_lead,support_case lead,mall.market.support.case,mall_market_core.group_lead,crud,
+access_support_case_shop,support_case shop,mall.market.support.case,mall_market_core.group_shop,cru,
+access_onboarding_operator,onboarding operator,mall.market.shop.onboarding,mall_market_core.group_operator,crud,
+access_onboarding_lead,onboarding lead,mall.market.shop.onboarding,mall_market_core.group_lead,crud,
+access_onboarding_shop,onboarding shop,mall.market.shop.onboarding,mall_market_core.group_shop,cru,
+access_onboarding_support,onboarding support,mall.market.shop.onboarding,mall_market_core.group_support,ru,

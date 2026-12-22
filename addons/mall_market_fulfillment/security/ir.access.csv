@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_handover_operator,handover operator,mall.market.handover,mall_market_core.group_operator,crud,
+access_handover_lead,handover lead,mall.market.handover,mall_market_core.group_lead,crud,
+access_handover_shop,handover shop,mall.market.handover,mall_market_core.group_shop,cru,
+access_handover_support,handover support,mall.market.handover,mall_market_core.group_support,ru,
+access_shipment_operator,shipment operator,mall.market.shipment,mall_market_core.group_operator,crud,
+access_shipment_lead,shipment lead,mall.market.shipment,mall_market_core.group_lead,crud,
+access_shipment_shop,shipment shop,mall.market.shipment,mall_market_core.group_shop,cru,
+access_shipment_support,shipment support,mall.market.shipment,mall_market_core.group_support,ru,

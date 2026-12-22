@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_settlement_operator,settlement operator,mall.market.settlement,mall_market_core.group_operator,crud,
+access_settlement_lead,settlement lead,mall.market.settlement,mall_market_core.group_lead,crud,
+access_settlement_shop,settlement shop,mall.market.settlement,mall_market_core.group_shop,cru,
+access_settlement_support,settlement support,mall.market.settlement,mall_market_core.group_support,ru,

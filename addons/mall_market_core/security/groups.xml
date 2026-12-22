@@ -5,11 +5,12 @@
   <record id="group_customer" model="res.groups"><field name="name">Mall Market Customer</field></record>
   <record id="group_support" model="res.groups"><field name="name">Mall Market Support</field></record>
   <record id="group_lead" model="res.groups"><field name="name">Mall Market Lead</field><field name="implied_ids" eval="[(4, ref('group_operator'))]"/></record>
-  <!-- Shop users only see shops linked to their partner; support scoped by assignment in CRM module -->
-  <record id="rule_shop_own" model="ir.rule">
+  <!-- Shop users only see shops linked to their account; support scoped by assignment in CRM module -->
+  <record id="rule_shop_own" model="ir.access">
     <field name="name">Shop sees own shop</field>
     <field name="model_id" ref="model_mall_market_shop"/>
-    <field name="groups" eval="[(4, ref('group_shop'))]"/>
-    <field name="domain_force">[('id','in',user.shop_ids.ids)]</field>
+    <field name="group_id" ref="group_shop"/>
+    <field name="operation">cru</field>
+    <field name="domain">[('id','in',user.shop_ids.ids)]</field>
   </record>
 </odoo>
