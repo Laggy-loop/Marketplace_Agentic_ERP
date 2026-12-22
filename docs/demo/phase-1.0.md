@@ -75,6 +75,8 @@ git branch -D hook-block-test
 ```
 (The agent ran this test on a throwaway local branch before shipping: exit `1`, blocked message confirmed, branch never pushed.)
 
+Known history exception: `pre-push` runs `hygiene_check.sh --history` and currently reports a pre-existing legacy wording in old public commit `f47d873` (tag `v0.3.0-alpha`) and in the removal diff of `59e3828`. The owner chose to keep the repo and old versions untouched and approved a one-off `--no-verify` push for this checkpoint; the specifically requested legacy term is absent from the working tree and history. See `docs/reports/phase-1.0.md` sections 3 and 6.
+
 ## Not built yet
 
 Copied from `docs/FEATURE-STATUS.md` (all rows other than the 1.0 delivery pipeline):

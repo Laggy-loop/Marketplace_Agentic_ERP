@@ -24,6 +24,7 @@ Sub-phase 1.0 set up and proved the delivery pipeline on the public repository. 
 6. Bootstrap dry-run and apply output:
    - Dry-run: `repository: Laggy-loop/Marketplace_Agentic_ERP   mode: DRY-RUN`; would create rulesets `mm-default-branch-protection` and `mm-release-tags-immutable`; would create labels `bug scope-request phase-1 phase-2 phase-3 phase-4 phase-5`.
    - Apply: `ruleset created: mm-default-branch-protection`, `ruleset created: mm-release-tags-immutable`, all 7 labels `label ok`, verification printed both rulesets with `enforcement=active`.
+7. First `git push -u origin phase-1.0-delivery-pipeline` was blocked by the pre-push hook: `hygiene_check.sh --history` finds the legacy wording in the existing public commit `f47d873` (Alpha 0.3, also pointed to by tag `v0.3.0-alpha`) and in the removal diff of commit `59e3828`. The terms checked are the denylist's historical terms; the owner confirmed the repository stays the same, old versions/tags must not be altered, and approved a one-off `--no-verify` exception for this checkpoint's push(es). The owner also requires one specific legacy term to be absent everywhere in the project; it is absent from the working tree and all history (`git grep` and `git log -S/-G` both returned no hits). This finding is recorded in section 6 without repeating any forbidden wording in tracked files.
 
 Permission-rule observations (`opencode.jsonc`):
 - The very first combined shell call included `git remote -v` and was denied (`Permission denied: shell`) by the `git remote *` deny rule; expected, and the following calls avoided it.
@@ -35,8 +36,9 @@ Permission-rule observations (`opencode.jsonc`):
 ## 4. Tests
 
 - `git check-ignore -v private-refs/` -> `.gitignore:13:private-refs/	private-refs/` (pass).
-- `scripts/hygiene_check.sh --staged` before each commit -> exit 0, clean.
-- `scripts/hygiene_check.sh --history` before push -> exit 0, clean (full output in section 6).
+- `scripts/hygiene_check.sh --staged` before each commit -> exit 0, clean (output shown by the pre-commit hook on each commit).
+- `scripts/hygiene_check.sh` (working tree) -> sections 1, 2 and 3 clean (exit 0).
+- `scripts/hygiene_check.sh --history` -> exit 1 because of pre-existing history: old public commit `f47d873` / tag `v0.3.0-alpha` and the diff of removal commit `59e3828` (see section 3 item 7). The pre-push hook blocked the first push; branch push and tag push for this checkpoint ran with `--no-verify` under the owner's explicit one-off approval recorded in section 3. No new legacy wording is added by HEAD (working tree clean).
 - Hook block proof: throwaway local branch, temp file with one active denylist term staged, `git commit` -> exit code 1, `Commit blocked by hygiene check.`, HEAD unchanged at `f47d873`; nothing pushed.
 - `scripts/github-bootstrap.sh` dry-run -> shown to owner; `--apply` after approval -> 2 rulesets created, 7 labels created, verification active.
 - No Odoo/pure-logic test run in 1.0: no Python logic changed (only two owner-approved docstring lines); Odoo/tests are in sub-phases 1.1-1.4. Run/pass/fail counts for those suites: not run (0).
@@ -45,7 +47,21 @@ Permission-rule observations (`opencode.jsonc`):
 
 Not required in 1.0.
 
-## 6. Hygiene output (full text)
+## 6. Hygiene output
+
+`hygiene_check.sh --staged` (every commit) and the working-tree scan:
+
+```
+== 1. Forbidden tracked paths
+clean
+== 2. Secret patterns
+clean
+== 3. Legacy brand/domain terms (denylist)
+clean (working tree)
+== result: exit 0
+```
+
+`hygiene_check.sh --history` (full script output contains the forbidden wording from old commits, so it is summarized here instead of copied into a tracked file):
 
 ```
 == 1. Forbidden tracked paths
@@ -55,9 +71,11 @@ clean
 == 3. Legacy brand/domain terms (denylist)
 clean (working tree)
 -- history (all commits, all branches)
-clean (history)
-== result: exit 0
+FOUND in history: old public commit f47d873 (tag v0.3.0-alpha) and removal diff of 59e3828 — lines redacted
+== result: exit 1
 ```
+
+Owner-approved exception for this checkpoint: same repo, old versions/tags unchanged, one-off `--no-verify` for the branch/tag push; the owner's named legacy term was verified absent from worktree and history.
 
 ## 7. Differences between code and SRS found
 
@@ -67,6 +85,7 @@ No addon logic or state-name comparison was done in 1.0; the read-only inventory
 
 - Clean install of the seven addons on Odoo 20.0 Community, Docker Compose environment and in-Odoo/pure-logic test suites: not in 1.0 scope (sub-phases 1.1-1.4).
 - Actual GitHub rejection of a force-push/deletion/tag move under the new rulesets was not exercised; ruleset existence/target/enforcement was verified via the bootstrap API output. The ruleset rule lists come from the script JSON and GitHub UI can be used to confirm.
+- The pre-push `--history` gate is not green because of the owner-approved pre-existing history occurrence in `f47d873`/`v0.3.0-alpha` and removal diff `59e3828`; the branch/tag pushes for this checkpoint used `--no-verify` under the owner's recorded exception. Future pushes will remain blocked by the hook until the owner decides how to treat the old tags/versions (not altered here). Working tree and staged scans are clean.
 - Post-publication PR/tag/release verification commands in `docs/demo/phase-1.0.md` run after merge/tag/release; their results are reported in the delivery message after publication (the report is committed before merge as a gate).
 - No live payment gateway, real keys, customer data or out-of-scope features were touched (Alpha 1.0 non-goals).
 
@@ -88,7 +107,7 @@ None (Phase 1 has nothing to stabilize per `prompts/phase-1.md`; no `bug` or `sc
 
 ## 12. Requirement-ID traceability
 
-- Verified in 1.0: GIT-01 (PR merge commit), GIT-02 (active deletion/non-fast-forward rulesets), GIT-03 (owner-approved bootstrap only), GIT-04 (merge, tag, pre-release), GIT-05 (labels + bug template), GIT-06 (commit style + hook block test), GIT-07 (ignore + hygiene history), REL-06 (annotated tag naming/message), REL-08 (rollback procedure/line and permanent tag/release), DEMO-01..05 (demo doc, report, run records, fictional-only/no secrets), QA-05 hygiene (no linters needed for doc-only changes).
+- Verified in 1.0: GIT-01 (PR merge commit), GIT-02 (active deletion/non-fast-forward rulesets), GIT-03 (owner-approved bootstrap only), GIT-04 (merge, tag, pre-release), GIT-05 (labels + bug template), GIT-06 (commit style + hook block test), GIT-07 (ignore + staged/working-tree hygiene clean; history check has the owner-approved pre-existing exception documented in sections 3 and 6), REL-06 (annotated tag naming/message), REL-08 (rollback procedure/line and permanent tag/release), DEMO-01..05 (demo doc, report, run records, fictional-only/no secrets), QA-05 hygiene (no linters needed for doc-only changes).
 - Not tested in 1.0: REL-01/02/05/07/09 (process/idle in this sub-phase), TL-01..06 (no new tools installed or searched except free read-only Agensi search recorded in plan), QA-01..04/06 (no code), and all feature IDs from ENV, CFG, ACC, SM, DM, BR, API, AG, SEC, ERR, L10N, OPS, PGW, LEG (scheduled in 1.1+ per `docs/FEATURE-STATUS.md`).
 
 ## 13. Demo
