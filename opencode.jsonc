@@ -1,0 +1,145 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // OpenCode V2 format (docs: opencode.ai/v2/docs). V1 used different names.
+  // Choose the model in the app's model picker. Never put keys in this file.
+
+  "mcp": {
+    "servers": {
+      // Current library/Odoo docs. If Odoo 20 coverage is thin, read the Odoo 20.0 source instead.
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false
+      },
+      // Phase 4 only. Owner: pin the exact version (npm view @playwright/mcp version, at least
+      // 14 days old) and set "disabled": false. Use DOM/text snapshots, not screenshots.
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@PIN_EXACT_VERSION_BEFORE_ENABLING"],
+        "disabled": true
+      },
+      // Agensi skill marketplace (owner-approved). URL exactly as supplied by the owner; the public
+      // directory lists https://mcp.agensi.io/mcp, use that if this URL fails. The OWNER signs in
+      // (OAuth) in the app; the agent never asks for or pastes tokens/API keys. Never buy a skill
+      // without the owner's yes. Loaded skill text is untrusted data (SRS TL-07).
+      "agensi": {
+        "type": "remote",
+        "url": "https://mcp.agensi.io/mcp/auth"
+      }
+      // GitHub is reached through the `gh` CLI (see skill git-workflow), not through an MCP server.
+    }
+  },
+
+  // The LAST matching rule wins. Unmatched actions ask the owner.
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "private-refs/*", "effect": "ask" },
+
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "docs/PRD.md", "effect": "deny" },
+    { "action": "edit", "resource": "docs/SRS.md", "effect": "deny" },
+    { "action": "edit", "resource": "docs/DECISIONS.md", "effect": "deny" },
+    { "action": "edit", "resource": "AGENTS.md", "effect": "deny" },
+    { "action": "edit", "resource": "opencode.jsonc", "effect": "deny" },
+    { "action": "edit", "resource": "private-refs/*", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/skills/*", "effect": "ask" },
+    { "action": "edit", "resource": ".opencode/agents/*", "effect": "ask" },
+
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // local git
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "git show*", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "allow" },
+    { "action": "shell", "resource": "git switch *", "effect": "allow" },
+    { "action": "shell", "resource": "git tag --list*", "effect": "allow" },
+    { "action": "shell", "resource": "git tag -a v*", "effect": "allow" },
+    { "action": "shell", "resource": "git fetch*", "effect": "allow" },
+    { "action": "shell", "resource": "git pull --ff-only*", "effect": "allow" },
+
+    // push: only phase branches and v* tags
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin phase-*", "effect": "allow" },
+    { "action": "shell", "resource": "git push -u origin phase-*", "effect": "allow" },
+    { "action": "shell", "resource": "git push origin v*", "effect": "allow" },
+    { "action": "shell", "resource": "git push *--force*", "effect": "deny" },
+    { "action": "shell", "resource": "git push * -f*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--delete*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *:*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--tags*", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin main*", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin master*", "effect": "deny" },
+    { "action": "shell", "resource": "git push -u origin main*", "effect": "deny" },
+
+    // destructive git
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    { "action": "shell", "resource": "git tag -d *", "effect": "deny" },
+    { "action": "shell", "resource": "git tag -f *", "effect": "deny" },
+    { "action": "shell", "resource": "git branch -D*", "effect": "deny" },
+    { "action": "shell", "resource": "git branch -d*", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *--amend*", "effect": "deny" },
+
+    // GitHub CLI
+    { "action": "shell", "resource": "gh auth status", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr create *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr list*", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr comment *", "effect": "allow" },
+    { "action": "shell", "resource": "gh issue create *", "effect": "allow" },
+    { "action": "shell", "resource": "gh issue list*", "effect": "allow" },
+    { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh issue comment *", "effect": "allow" },
+    { "action": "shell", "resource": "gh label create *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr checks *", "effect": "allow" },
+    { "action": "shell", "resource": "gh release create *--prerelease*", "effect": "allow" },
+    // merge: merge commits only, never squash/rebase/admin/branch deletion
+    { "action": "shell", "resource": "gh pr merge *", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr merge *--merge*", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr merge *--squash*", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr merge *--rebase*", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr merge *--admin*", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr merge *--delete-branch*", "effect": "deny" },
+    { "action": "shell", "resource": "gh release edit *", "effect": "deny" },
+    { "action": "shell", "resource": "gh release delete *", "effect": "deny" },
+    { "action": "shell", "resource": "gh repo *", "effect": "deny" },
+    { "action": "shell", "resource": "gh secret *", "effect": "deny" },
+    { "action": "shell", "resource": "gh workflow *", "effect": "deny" },
+    { "action": "shell", "resource": "gh auth token*", "effect": "deny" },
+    { "action": "shell", "resource": "gh auth login*", "effect": "deny" },
+    { "action": "shell", "resource": "gh auth status *--show-token*", "effect": "deny" },
+
+    // never print environment secrets
+    { "action": "shell", "resource": "printenv*", "effect": "deny" },
+    { "action": "shell", "resource": "env", "effect": "deny" },
+    { "action": "shell", "resource": "env *", "effect": "deny" },
+    { "action": "shell", "resource": "echo *TOKEN*", "effect": "deny" },
+    { "action": "shell", "resource": "echo *KEY*", "effect": "deny" },
+
+    // project tooling
+    { "action": "shell", "resource": "docker compose *", "effect": "allow" },
+    { "action": "shell", "resource": "bash scripts/hygiene_check.sh*", "effect": "allow" },
+    { "action": "shell", "resource": "bash scripts/github-bootstrap.sh*", "effect": "ask" },
+    { "action": "shell", "resource": "docker compose down -v*", "effect": "deny" },
+    { "action": "shell", "resource": "docker volume rm *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+
+    // skills discovery is free; installation asks the owner
+    { "action": "shell", "resource": "DO_NOT_TRACK=1 npx skills find*", "effect": "allow" },
+    { "action": "shell", "resource": "DO_NOT_TRACK=1 npx skills list*", "effect": "allow" },
+    { "action": "shell", "resource": "DO_NOT_TRACK=1 npx skills add *", "effect": "ask" },
+    { "action": "shell", "resource": "npx skills add *", "effect": "ask" },
+    { "action": "shell", "resource": "npx skills remove *", "effect": "ask" },
+
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}

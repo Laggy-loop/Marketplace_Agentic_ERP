@@ -1,4 +1,4 @@
-"""CRM / SLA / exception logic adapted from RFQ SLA and exception code.
+"""CRM / SLA / exception logic.
 
 The mall processing centre follows up orders, returns and stock-outs.
 Support sees only the shop page or order code assigned to them.
