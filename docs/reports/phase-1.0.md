@@ -1,6 +1,6 @@
 # Phase report — 1.0 Delivery pipeline
 
-Tag: `v1.0.0-alpha.1` (release line Alpha 1.0, checkpoint 1). Date: 2026-12-22. Branch: `phase-1.0-delivery-pipeline`. PR: TBD.
+Tag: `v1.0.0-alpha.1` (release line Alpha 1.0, checkpoint 1). Date: 2026-12-22. Branch: `phase-1.0-delivery-pipeline`. PR: [#1](https://github.com/Laggy-loop/Marketplace_Agentic_ERP/pull/1).
 
 ## 1. Summary
 
@@ -97,7 +97,7 @@ None blocking. Awaiting the next sub-phase message.
 
 - Branch: `phase-1.0-delivery-pipeline` (kept).
 - Package commit: `eaf9175`; hygiene docstring fix commit: `59e3828`.
-- PR: TBD
+- PR: [#1](https://github.com/Laggy-loop/Marketplace_Agentic_ERP/pull/1)
 - Tag: `v1.0.0-alpha.1` (annotated, on the merge commit).
 - Published pre-release: https://github.com/Laggy-loop/Marketplace_Agentic_ERP/releases/tag/v1.0.0-alpha.1
 
@@ -118,7 +118,7 @@ None (Phase 1 has nothing to stabilize per `prompts/phase-1.md`; no `bug` or `sc
 
 ## 14. Rollback line for this tag
 
-`Rollback: code git checkout v1.0.0-alpha.1 or revert the PR #TBD merge commit; data none (no schema or data changes, re-seed not needed); migration ran: no`
+`Rollback: code git checkout v1.0.0-alpha.1 or revert the PR #1 merge commit; data none (no schema or data changes, re-seed not needed); migration ran: no`
 
 ## 15. Model used
 

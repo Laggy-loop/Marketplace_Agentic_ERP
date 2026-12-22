@@ -17,7 +17,7 @@ Kept current by the agent (SRS REL-08). Every checkpoint is an annotated tag `vN
 ## Checkpoints
 | Tag | Date | Merge commit / PR | Migration | Data | Rollback line |
 |---|---|---|---|---|---|
-| `v1.0.0-alpha.1` | 2026-12-22 | Phase 1.0 PR merge (`phase-1.0-delivery-pipeline`) | no | none (docs, scripts, config and docstrings only; no database or data changes) | `Rollback: code git checkout v1.0.0-alpha.1 or revert the PR #N merge commit; data none (no schema or data changes, re-seed not needed); migration ran: no` |
+| `v1.0.0-alpha.1` | 2026-12-22 | Phase 1.0 PR merge (`phase-1.0-delivery-pipeline`) | no | none (docs, scripts, config and docstrings only; no database or data changes) | `Rollback: code git checkout v1.0.0-alpha.1 or revert the PR #1 merge commit; data none (no schema or data changes, re-seed not needed); migration ran: no` |
 
 ## Rollbacks performed
 | Date | From tag | To tag | Method | Result |
