@@ -21,5 +21,5 @@ Kept current by the agent at the end of every sub-phase (SRS REL-09). Status val
 | OPS-04 | Performance measurements | 4 | scheduled |  |
 | OPS-07 | Versioning, migrations, backups, release notes | 5 | scheduled | rollback doc maintained from 1 |
 | PGW-01..08 | Payment provider interface, simulated provider, callback, live lock, contract tests | 2 | scheduled | frontend checkout in 4; NO real gateway module |
-| REL, GIT, TL, QA, DEMO | Process requirements | all | scheduled |  |
+| REL, GIT, TL, QA, DEMO | Process requirements | all | partial | 1.0: delivery pipeline live (ignore rules, hooks, bootstrap rulesets/labels, PR merge/tag/pre-release flow, report + demo); Odoo test gates pending phase 1.3-1.4 |
 | LEG-01..04 | Legacy reference rules | 2-3 | scheduled |  |
