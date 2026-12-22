@@ -1,0 +1,6 @@
+# Add these lines to the repo's .gitignore
+private-refs/
+.env
+*.env
+!.env.example
+.opencode/auth*
