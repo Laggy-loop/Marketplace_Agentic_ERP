@@ -24,13 +24,15 @@ Run from the repository root of a clean checkout (Git Bash on Windows needs `MSY
 
 ```bash
 export MSYS_NO_PATHCONV=1
+HOST_ADDONS="$PWD/addons"
+if command -v cygpath >/dev/null 2>&1; then HOST_ADDONS="$(cygpath -m "$HOST_ADDONS")"; fi
 docker network create mm-114-demo-net
 docker run -d --name mm-114-demo-pg --network mm-114-demo-net \
   -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
   pgvector/pgvector:0.8.7-pg18-trixie
 for i in $(seq 1 30); do docker exec mm-114-demo-pg pg_isready -U odoo && break; sleep 1; done
 docker run --rm --name mm-114-demo-install --network mm-114-demo-net \
-  -v "$PWD/addons:/mnt/extra-addons:ro" --entrypoint odoo \
+  -v "$HOST_ADDONS:/mnt/extra-addons:ro" --entrypoint odoo \
   docker.1ms.run/library/odoo:20.0 server -d mm_demo \
   -i mall_market_core,mall_market_catalog,mall_market_order,mall_market_fulfillment,mall_market_payment,mall_market_inventory,mall_market_crm \
   --db_host=mm-114-demo-pg --db_port=5432 -r odoo -w odoo \
@@ -40,7 +42,7 @@ docker run --rm --name mm-114-demo-install --network mm-114-demo-net \
   --log-level=test
 docker run -d --name mm-114-demo-odoo --network mm-114-demo-net \
   -p 127.0.0.1:8069:8069 \
-  -v "$PWD/addons:/mnt/extra-addons:ro" --entrypoint odoo \
+  -v "$HOST_ADDONS:/mnt/extra-addons:ro" --entrypoint odoo \
   docker.1ms.run/library/odoo:20.0 server -d mm_demo \
   --db_host=mm-114-demo-pg --db_port=5432 -r odoo -w odoo \
   --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
