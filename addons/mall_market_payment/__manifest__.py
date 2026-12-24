@@ -1,1 +1,1 @@
-{'name': 'Mall Market Payment', 'version': '20.0.0.3.0', 'depends': ['mall_market_order'], 'author': 'Mall Market', 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP alpha 0.3', 'data': ['security/ir.access.csv', 'views/views.xml']}
+{'name': 'Mall Market Payment', 'version': '20.0.0.3.0', 'depends': ['mall_market_order'], 'author': 'Mall Market', 'license': 'AGPL-3', 'installable': True, 'summary': 'Mall Market ERP (Alpha 1.0 in progress)', 'data': ['security/ir.access.csv', 'views/views.xml']}
