@@ -9,7 +9,10 @@ try:
 except ImportError:  # pure-logic tests without Odoo
     http = None
 
+PUBLIC_SEARCH_LIMIT = 50
+
 def search_offers(offers, query):
+    """Pure helper kept for non-Odoo tests; the HTTP route filters in SQL."""
     q = (query or "").strip().lower()
     visible = [o for o in offers if o.get("visible", True) and o.get("stock", 0) > 0]
     if not q:
@@ -23,18 +26,28 @@ if http:
     class MallMarketCatalog(http.Controller):
         @http.route("/mall-market/shop/<int:shop_id>", type="http", auth="public", website=True)
         def shop_page(self, shop_id, **kw):
-            shop = request.env["mall.market.shop"].sudo().browse(shop_id)
+            shop = request.env["mall.market.shop"].sudo().search(
+                [("id", "=", shop_id), ("active", "=", True)], limit=1)
+            if not shop:
+                raise request.not_found()
             offers = request.env["mall.market.shop.offer"].sudo().search(
-                [("shop_id","=",shop_id),("visible","=",True),("stock",">",0)])
+                [("shop_id", "=", shop.id), ("visible", "=", True), ("stock", ">", 0)])
             return request.render("mall_market_catalog.shop_page",
                                   {"shop": shop, "offers": offers})
 
         @http.route("/mall-market/search", type="jsonrpc", auth="public")
         def search(self, query="", **kw):
+            q = (query or "").strip()
+            domain = [
+                ("visible", "=", True),
+                ("stock", ">", 0),
+                ("shop_id.active", "=", True),
+            ]
+            if q:
+                domain += ["|", ("product_id.name", "ilike", q), ("product_id.code", "=ilike", q)]
             offers = request.env["mall.market.shop.offer"].sudo().search(
-                [("visible","=",True),("stock",">",0)])
-            data = [{"id":o.id,"product_name":o.product_id.name,
-                     "product_code":o.product_id.code or "","price":o.price,
-                     "stock":o.stock,"shop_id":o.shop_id.id,"visible":o.visible}
-                    for o in offers]
-            return search_offers(data, query)
+                domain, limit=PUBLIC_SEARCH_LIMIT)
+            return [{"id": o.id, "product_name": o.product_id.name,
+                     "product_code": o.product_id.code or "", "price": o.price,
+                     "available": o.stock > 0, "shop_id": o.shop_id.id,
+                     "visible": o.visible} for o in offers]
